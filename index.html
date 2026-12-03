@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee6fa">
+  <meta name="description" content="Remove — воздушная коллекция пирожных. Откройте меню и соберите свой набор.">
+  <title>remove — пирожные с облаков</title>
+  <link rel="preload" href="sky.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="header">
+    <a class="wordmark" href="#top" aria-label="Remove, на главную">remove<span>.</span></a>
+    <a class="header-link" href="#menu">Коллекция</a>
+    <button class="menu-button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navigation"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+    <nav id="navigation" class="navigation" aria-label="Навигация" hidden>
+      <a href="#about">О Remove</a><a href="#menu">Коллекция</a><a href="#boxes">Наборы</a><a href="#faq">Вопросы</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <div class="hero-sky" aria-hidden="true"></div>
+        <div class="hero-photo" aria-hidden="true"></div>
+        <div class="drift drift-left" aria-hidden="true"></div>
+        <div class="drift drift-right" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow hero-label"><span aria-hidden="true">✦</span> Кондитерская Remove <span aria-hidden="true">✦</span></p>
+          <h1 id="hero-title"><span>Пирожные</span><em>с облаков.</em></h1>
+          <p class="hero-subtitle">Маленькие десерты для больших пауз.</p>
+          <a class="pill primary" href="#menu">Открыть коллекцию</a>
+        </div>
+        <div class="hero-caption"><span aria-hidden="true">✧</span> Воздушная коллекция</div>
+        <div class="hero-signature" aria-hidden="true">
+          <p class="hero-signature-type"><strong>remove.</strong><span>пирожные с облаков</span></p>
+        </div>
+        <div class="hero-fog" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="intro section-pad" id="about">
+      <div class="intro-inner reveal">
+        <p class="eyebrow">О кондитерской</p>
+        <h2>Пауза со вкусом <em>облака.</em></h2>
+        <p>Хрустящее тесто, лёгкий крем и начинка, до которой хочется добраться первой. В Remove у каждого пирожного свой характер.</p>
+      </div>
+    </section>
+
+    <section class="collection section-pad" id="menu">
+      <div class="section-head reveal"><div><p class="eyebrow">Коллекция Remove</p><h2>Три вкуса</h2></div><p>Откройте карточку, чтобы узнать состав.</p></div>
+      <div class="cards">
+        <button class="card pink reveal" data-flavor="strawberry"><span class="card-photo photo-strawberry" aria-hidden="true"></span><span class="card-name">Клубничное шу</span><span class="card-note">Клубника · ванильный крем</span><span class="card-action" aria-hidden="true">+</span></button>
+        <button class="card yellow reveal" data-flavor="vanilla"><span class="card-photo photo-vanilla" aria-hidden="true"></span><span class="card-name">Ванильный мильфей</span><span class="card-note">Слоёное тесто · ваниль</span><span class="card-action" aria-hidden="true">+</span></button>
+        <button class="card green reveal" data-flavor="pistachio"><span class="card-photo photo-pistachio" aria-hidden="true"></span><span class="card-name">Фисташковый макарон</span><span class="card-note">Фисташка · миндаль</span><span class="card-action" aria-hidden="true">+</span></button>
+      </div>
+    </section>
+
+    <section class="spotlight">
+      <div class="spotlight-image" aria-hidden="true"><div class="spotlight-orbit"></div><img class="floating" src="shu.webp" alt="" loading="lazy"></div>
+      <div class="spotlight-copy reveal"><p class="eyebrow">Клубничное шу</p><h2>Сначала хруст.<br><em>Потом облако.</em></h2><p>Под золотистой корочкой — ванильный крем и сочная клубника.</p><button class="pill outline" data-flavor="strawberry">Подробнее о шу</button></div>
+    </section>
+
+    <section class="boxes section-pad" id="boxes">
+      <div class="section-head reveal"><div><p class="eyebrow">Наборы</p><h2>Сладкое на компанию</h2></div><p>Выберите, сколько пирожных положить в коробку.</p></div>
+      <div class="box-grid reveal">
+        <button class="box-option" data-box="3"><strong>Попробовать всё</strong><span>3 пирожных</span><span class="box-plus" aria-hidden="true">+</span></button>
+        <button class="box-option" data-box="6"><strong>Поделиться</strong><span>6 пирожных</span><span class="box-plus" aria-hidden="true">+</span></button>
+      </div>
+      <p class="selection" id="selection" aria-live="polite"></p>
+    </section>
+
+    <section class="process section-pad">
+      <div class="section-head reveal"><div><p class="eyebrow">Как готовим</p><h2>От теста до облака</h2></div></div>
+      <div class="process-grid">
+        <article class="reveal"><h3>Выпекаем</h3><p>Заварное тесто поднимается в печи, а слоёное становится золотистым и хрустящим.</p></article>
+        <article class="reveal"><h3>Наполняем</h3><p>Добавляем лёгкий крем и начинку: клубнику, ваниль или фисташку.</p></article>
+        <article class="reveal"><h3>Украшаем</h3><p>Ягоды и орехи помогают узнать вкус ещё до первого укуса.</p></article>
+      </div>
+    </section>
+
+    <section class="faq section-pad" id="faq">
+      <div class="faq-inner"><div class="reveal"><p class="eyebrow">Памятка</p><h2>Вопросы<br>о десертах</h2></div>
+      <div class="questions reveal">
+        <details><summary>Какие вкусы входят в набор?</summary><p>Клубничное шу, ванильный мильфей и фисташковый макарон. В маленькой коробке по одному пирожному каждого вкуса, в большой — по два.</p></details>
+        <details><summary>В каких десертах есть орехи?</summary><p>Фисташковый макарон содержит миндаль и фисташку.</p></details>
+        <details><summary>Можно ли оформить заказ?</summary><p>В предварительной версии можно выбрать набор и посмотреть его состав. Заказы пока не принимаются.</p></details>
+      </div></div>
+    </section>
+
+    <section class="finale section-pad">
+      <div class="finale-copy reveal"><h2>До встречи <em>в облаках.</em></h2><a class="pill primary" href="#boxes">Выбрать набор</a></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="wordmark" href="#top" aria-label="Remove, наверх">remove<span>.</span></a><p>Пирожные с облаков</p><a href="#top">Наверх</a></footer>
+
+  <dialog id="detail" aria-labelledby="dialog-title">
+    <div class="dialog-wrap">
+      <form method="dialog"><button class="close" aria-label="Закрыть" autofocus>×</button></form>
+      <div class="dialog-photo" aria-hidden="true" hidden></div>
+      <p class="eyebrow" id="dialog-category"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p>
+      <button class="pill primary" id="dialog-action"></button>
+    </div>
+  </dialog>
+</body>
+</html>
