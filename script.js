@@ -88,9 +88,14 @@ dialog.addEventListener('click', event => {
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const hero = document.querySelector('.hero');
 const stage = hero.querySelector('.hero-stage');
+const copy = stage.querySelector('.hero-copy');
+const caption = stage.querySelector('.hero-caption');
+const photo = stage.querySelector('.hero-photo');
+const signature = stage.querySelector('.hero-signature');
+const fog = stage.querySelector('.hero-fog');
 let animationFrame = 0;
-let progress = 0;
-let lastFrameTime = 0;
+let sceneLength = 0;
+let progress = -1;
 
 function phase(value, start, end) {
   const ratio = Math.min(1, Math.max(0, (value - start) / (end - start)));
@@ -104,63 +109,55 @@ function renderScene(value) {
   const signatureExit = phase(value, .73, .94);
   const fogSweep = phase(value, .44, .89);
 
-  const properties = {
-    '--copy-opacity': 1 - introExit,
-    '--copy-shift': -introExit * 88 + 'px',
-    '--copy-visibility': introExit > .985 ? 'hidden' : 'visible',
-    '--photo-opacity': 1 - photoExit,
-    '--photo-shift': -phase(value, 0, .53) * 114 + 'px',
-    '--photo-scale': 1.035 + phase(value, 0, .53) * .19,
-    '--signature-opacity': signatureEnter * (1 - signatureExit),
-    '--signature-shift': (1 - signatureEnter) * 35 - signatureExit * 25 + 'px',
-    '--signature-scale': .89 + signatureEnter * .11 + signatureExit * .065,
-    '--signature-photo': 60 + phase(value, .27, .88) * 22 + '%',
-    '--fog-opacity': phase(value, .32, .62),
-    '--fog-x': -7 + fogSweep * 13 + '%',
-    '--fog-y': 57 - fogSweep * 80 + '%',
-    '--mist-opacity': phase(value, .63, .93),
-    '--cream-opacity': phase(value, .84, 1)
-  };
-
-  Object.entries(properties).forEach(([name, value]) => stage.style.setProperty(name, value));
+  const zoom = phase(value, 0, .53);
+  copy.style.opacity = caption.style.opacity = 1 - introExit;
+  copy.style.visibility = introExit > .985 ? 'hidden' : 'visible';
+  copy.style.transform = `translate3d(0, ${-introExit * 88}px, 0)`;
+  photo.style.transform = `translate3d(0, ${-zoom * 10}%, 0) scale(${1.035 + zoom * .19})`;
+  stage.style.setProperty('--photo-opacity', 1 - photoExit);
+  signature.style.opacity = signatureEnter * (1 - signatureExit);
+  const rise = (1 - signatureEnter) * 35 - signatureExit * 25;
+  const scale = .89 + signatureEnter * .11 + signatureExit * .065;
+  signature.style.transform = `translate3d(0, ${rise}px, 0) scale(${scale})`;
+  fog.style.opacity = phase(value, .32, .62);
+  fog.style.setProperty('--fog-x', -7 + fogSweep * 13 + '%');
+  fog.style.setProperty('--fog-y', 57 - fogSweep * 80 + '%');
+  fog.style.setProperty('--mist-opacity', phase(value, .63, .93));
+  stage.style.setProperty('--cream-opacity', phase(value, .84, 1));
 }
 
-function updateScene(time) {
-  const length = hero.offsetHeight - stage.offsetHeight;
-  const target = length > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / length)) : 0;
-  const elapsed = lastFrameTime ? time - lastFrameTime : 16;
-  progress += (target - progress) * (1 - Math.exp(-elapsed / 56));
-  if (Math.abs(target - progress) < .001) progress = target;
-  renderScene(progress);
+// The hero starts at the document origin. Measure only when its size changes.
+function measureScene() {
+  sceneLength = hero.offsetHeight - stage.offsetHeight;
+  updateScene();
+}
 
-  if (progress === target) {
-    animationFrame = 0;
-    lastFrameTime = 0;
-    return;
-  }
-  lastFrameTime = time;
-  animationFrame = requestAnimationFrame(updateScene);
+function updateScene() {
+  animationFrame = 0;
+  const next = sceneLength > 0 ? Math.min(1, Math.max(0, window.scrollY / sceneLength)) : 0;
+  if (next === progress) return;
+  progress = next;
+  renderScene(progress);
 }
 
 function requestScene() {
-  if (animationFrame || motionPreference.matches) return;
+  if (animationFrame || motionPreference.matches || (progress === 1 && window.scrollY >= sceneLength)) return;
   animationFrame = requestAnimationFrame(updateScene);
 }
 
 function syncMotion() {
   hero.classList.toggle('has-scroll-scene', !motionPreference.matches);
-  if (motionPreference.matches) {
-    cancelAnimationFrame(animationFrame);
-    animationFrame = 0;
-    lastFrameTime = 0;
-    progress = 0;
-    renderScene(progress);
-  } else {
-    requestScene();
-  }
+  cancelAnimationFrame(animationFrame);
+  measureScene();
 }
 
 if ('IntersectionObserver' in window) {
+  const activity = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+    }
+  });
+  document.querySelectorAll('.floating, .drift').forEach(element => activity.observe(element));
   const reveals = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -177,5 +174,12 @@ motionPreference.addEventListener('change', () => {
   syncMotion();
 });
 window.addEventListener('scroll', requestScene, { passive: true });
-window.addEventListener('resize', requestScene);
+if ('ResizeObserver' in window) {
+  const sizeObserver = new ResizeObserver(measureScene);
+  sizeObserver.observe(hero);
+  sizeObserver.observe(stage);
+} else {
+  window.addEventListener('resize', measureScene);
+}
+window.addEventListener('pageshow', measureScene);
 syncMotion();
