@@ -1,9 +1,51 @@
+const browserLanguage = navigator.language || navigator.languages?.[0] || 'ru';
+const language = /^ru(?:-|$)/i.test(browserLanguage) ? 'ru' : 'en';
+document.documentElement.lang = language;
+
+if (language === 'en') {
+  document.querySelectorAll('[data-en]').forEach(element => {
+    // Keep decorative icons, line breaks, and emphasized text in place.
+    const textNode = Array.from(element.childNodes).find(node =>
+      node.nodeType === Node.TEXT_NODE && node.textContent.trim()
+    );
+    if (textNode) {
+      textNode.textContent = textNode.textContent.replace(/\S(?:[\s\S]*\S)?/, element.dataset.en);
+    }
+  });
+  document.querySelectorAll('[data-en-label]').forEach(element => {
+    element.setAttribute('aria-label', element.dataset.enLabel);
+  });
+  const description = document.querySelector('meta[name="description"]');
+  description.content = description.dataset.enContent;
+}
+
+const messages = {
+  ru: {
+    openMenu: 'Открыть меню',
+    closeMenu: 'Закрыть меню',
+    collection: 'Коллекция Remove',
+    seeBoxes: 'К наборам',
+    box: 'Набор Remove',
+    chooseBox: count => `Выбрать ${count} пирожных`,
+    selectedBox: count => `Вы выбрали набор из ${count} пирожных.`
+  },
+  en: {
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    collection: 'The Remove collection',
+    seeBoxes: 'Explore the boxes',
+    box: 'Remove pastry box',
+    chooseBox: count => `Choose ${count} pastries`,
+    selectedBox: count => `You selected a box of ${count} pastries.`
+  }
+}[language];
+
 const menuButton = document.querySelector('.menu-button');
 const navigation = document.querySelector('#navigation');
 
 function setMenu(open) {
   menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  menuButton.setAttribute('aria-label', open ? messages.closeMenu : messages.openMenu);
   navigation.hidden = !open;
 }
 
@@ -21,7 +63,20 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const flavors = {
+const flavors = language === 'en' ? {
+  strawberry: {
+    title: 'Strawberry choux',
+    description: 'Choux pastry with a crisp craquelin topping, vanilla cream, and fresh strawberries.'
+  },
+  vanilla: {
+    title: 'Vanilla mille-feuille',
+    description: 'Thin layers of caramelized puff pastry filled with vanilla cream.'
+  },
+  pistachio: {
+    title: 'Pistachio macaron',
+    description: 'Almond shells with pistachio cream and crushed pistachios.'
+  }
+} : {
   strawberry: {
     title: 'Клубничное шу',
     description: 'Заварное пирожное с хрустящим кракелином, ванильным кремом и свежей клубникой.'
@@ -35,6 +90,17 @@ const flavors = {
     description: 'Миндальные половинки с фисташковым кремом и дроблёной фисташкой.'
   }
 };
+
+const boxDescriptions = {
+  ru: {
+    3: 'По одному пирожному каждого вкуса: клубничное шу, ванильный мильфей и фисташковый макарон.',
+    6: 'По два пирожных каждого вкуса: клубничное шу, ванильный мильфей и фисташковый макарон.'
+  },
+  en: {
+    3: 'One of each flavor: strawberry choux, vanilla mille-feuille, and pistachio macaron.',
+    6: 'Two of each flavor: strawberry choux, vanilla mille-feuille, and pistachio macaron.'
+  }
+}[language];
 
 const dialog = document.querySelector('#detail');
 const dialogPhoto = dialog.querySelector('.dialog-photo');
@@ -51,10 +117,10 @@ document.querySelectorAll('[data-flavor]').forEach(button => {
     activeBox = undefined;
     dialogPhoto.className = 'dialog-photo photo-' + flavor;
     dialogPhoto.hidden = false;
-    dialogCategory.textContent = 'Коллекция Remove';
+    dialogCategory.textContent = messages.collection;
     dialogTitle.textContent = flavors[flavor].title;
     dialogDescription.textContent = flavors[flavor].description;
-    dialogAction.textContent = 'К наборам';
+    dialogAction.textContent = messages.seeBoxes;
     dialog.showModal();
   });
 });
@@ -63,12 +129,10 @@ document.querySelectorAll('[data-box]').forEach(button => {
   button.addEventListener('click', () => {
     activeBox = Number(button.dataset.box);
     dialogPhoto.hidden = true;
-    dialogCategory.textContent = 'Набор Remove';
-    dialogTitle.textContent = activeBox === 3 ? 'Попробовать всё' : 'Поделиться';
-    dialogDescription.textContent = activeBox === 3
-      ? 'По одному пирожному каждого вкуса: клубничное шу, ванильный мильфей и фисташковый макарон.'
-      : 'По два пирожных каждого вкуса: клубничное шу, ванильный мильфей и фисташковый макарон.';
-    dialogAction.textContent = activeBox === 3 ? 'Выбрать 3 пирожных' : 'Выбрать 6 пирожных';
+    dialogCategory.textContent = messages.box;
+    dialogTitle.textContent = button.querySelector('strong').textContent;
+    dialogDescription.textContent = boxDescriptions[activeBox];
+    dialogAction.textContent = messages.chooseBox(activeBox);
     dialog.showModal();
   });
 });
@@ -76,7 +140,7 @@ document.querySelectorAll('[data-box]').forEach(button => {
 dialogAction.addEventListener('click', () => {
   dialog.close();
   if (activeBox) {
-    selection.textContent = 'Вы выбрали набор из ' + activeBox + ' пирожных.';
+    selection.textContent = messages.selectedBox(activeBox);
   } else {
     location.hash = 'boxes';
   }
