@@ -26,12 +26,16 @@ em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.087em; }
 .skip { position: fixed; top: 12px; left: 12px; transform: translateY(-150%); z-index: 20; background: white; padding: 10px; }
 .skip:focus { transform: none; }
 .eyebrow { font-size: .73rem; font-weight: 750; text-transform: uppercase; letter-spacing: .19em; }
-.header { position: absolute; z-index: 5; top: 0; left: 0; width: 100%; padding: 23px var(--gutter); display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 30px; }
+.header { position: absolute; z-index: 5; top: 0; left: 0; width: 100%; padding: 23px var(--gutter); display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 30px; }
 .wordmark { width: fit-content; font-weight: 800; font-size: clamp(30px, 3.1vw, 48px); line-height: 1; letter-spacing: -.095em; }
 .wordmark span { color: #8852ad; }
 .header-link { font-size: .88rem; font-weight: 700; }
 .header-link:hover, .footer a:last-child:hover { text-decoration: underline; text-underline-offset: .25em; }
-.menu-button { width: 46px; height: 46px; border: 1px solid #4a2d6245; border-radius: 50%; display: grid; place-content: center; gap: 5px; background: #fff3; }
+.language-switch { display: flex; border: 1px solid #4a2d6245; border-radius: 999px; background: #fff3; }
+.language-switch button { min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 999px; background: transparent; font-size: .75rem; font-weight: 750; }
+.language-switch button:hover { background: #fff8; }
+.language-switch button[aria-pressed=true] { color: #fff; background: var(--plum); }
+.menu-button { grid-column: 4; width: 46px; height: 46px; border: 1px solid #4a2d6245; border-radius: 50%; display: grid; place-content: center; gap: 5px; background: #fff3; }
 .menu-button i { width: 16px; height: 1.5px; background: currentColor; transition: transform .3s var(--ease); }
 .menu-button[aria-expanded=true] i:first-child { transform: translateY(3.25px) rotate(45deg); }
 .menu-button[aria-expanded=true] i:last-child { transform: translateY(-3.25px) rotate(-45deg); }
@@ -260,7 +264,7 @@ dialog[open] { animation: enter .3s var(--ease) both; }
   .card-action { right: 9px; }
 }
 @media (max-width: 620px) {
-  .header { padding-block: 15px; gap: 15px; }
+  .header { padding-block: 15px; grid-template-columns: 1fr auto auto; gap: 15px; }
   .header-link { display: none; }
   .menu-button { grid-column: 3; }
   .navigation { top: 66px; }

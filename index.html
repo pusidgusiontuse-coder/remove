@@ -7,15 +7,19 @@
   <meta name="description" content="Remove — воздушная коллекция пирожных. Откройте меню и соберите свой набор." data-en-content="Remove is an airy collection of pastries. Explore the menu and choose your pastry box.">
   <title data-en="remove — pastries from the clouds">remove — пирожные с облаков</title>
   <link rel="preload" href="sky.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=language-picker">
+  <script src="script.js?v=language-picker" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-en="Skip to content">К содержанию</a>
   <header class="header">
     <a class="wordmark" href="#top" aria-label="Remove, на главную" data-en-label="Remove, home">remove<span>.</span></a>
     <a class="header-link" href="#menu" data-en="Collection">Коллекция</a>
-    <button class="menu-button" aria-label="Открыть меню" data-en-label="Open menu" aria-expanded="false" aria-controls="navigation"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+    <div class="language-switch" role="group" aria-label="Язык сайта" data-en-label="Site language" hidden>
+      <button type="button" lang="ru" aria-label="Русский" aria-pressed="false" data-language="ru">RU</button>
+      <button type="button" lang="en" aria-label="English" aria-pressed="false" data-language="en">EN</button>
+    </div>
+    <button class="menu-button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navigation"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
     <nav id="navigation" class="navigation" aria-label="Навигация" data-en-label="Navigation" hidden>
       <a href="#about" data-en="About Remove">О Remove</a><a href="#menu" data-en="Collection">Коллекция</a><a href="#boxes" data-en="Pastry boxes">Наборы</a><a href="#faq" data-en="FAQ">Вопросы</a>
     </nav>
